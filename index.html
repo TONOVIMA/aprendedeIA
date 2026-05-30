@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard IA - Glosario</title>
+    <style>
+        :root {
+            --hb-yellow: #FFC700;
+            --hb-black: #000000;
+            --hb-white: #FFFFFF;
+            --hb-red: #E63946;
+            --border-thick: 4px solid var(--hb-black);
+        }
+
+        body {
+            font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--hb-white);
+            color: var(--hb-black);
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Panel lateral estilo Dashboard */
+        .sidebar {
+            width: 320px;
+            background-color: var(--hb-yellow);
+            border-right: var(--border-thick);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+            box-sizing: border-box;
+        }
+
+        .sidebar h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 0.9;
+            margin: 0 0 1rem 0;
+            letter-spacing: -2px;
+        }
+
+        .sidebar p {
+            font-family: Arial, sans-serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            line-height: 1.4;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: var(--border-thick);
+            background-color: var(--hb-white);
+            box-shadow: 6px 6px 0px var(--hb-black);
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.1s ease-in-out;
+            font-family: 'Arial Black', Arial, sans-serif;
+            text-transform: uppercase;
+        }
+
+        .search-box:focus {
+            transform: translate(3px, 3px);
+            box-shadow: 3px 3px 0px var(--hb-black);
+            background-color: #fdfdfd;
+        }
+
+        .search-box::placeholder {
+            color: #999;
+        }
+
+        /* Área Principal */
+        .main-content {
+            flex: 1;
+            padding: 3rem;
+            overflow-y: auto;
+            /* Fondo con patrón de puntos estilo retro/industrial */
+            background-image: radial-gradient(var(--hb-black) 2px, transparent 2px);
+            background-size: 30px 30px;
+            background-color: #f4f4f4;
+        }
+
+        .grid-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .term-card {
+            background-color: var(--hb-white);
+            border: var(--border-thick);
+            box-shadow: 8px 8px 0px var(--hb-black);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .term-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 11px 11px 0px var(--hb-black);
+            background-color: var(--hb-yellow);
+        }
+
+        .term-card.active {
+            background-color: var(--hb-black);
+            color: var(--hb-white);
+            box-shadow: 5px 5px 0px var(--hb-red);
+            transform: translate(3px, 3px);
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: var(--hb-red);
+            color: var(--hb-white);
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            padding: 0.2rem 0.5rem;
+            border: 2px solid var(--hb-black);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+
+        .term-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .term-definition {
+            font-family: Arial, sans-serif;
+            font-size: 1.1rem;
+            font-weight: normal;
+            margin-top: 1.5rem;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .term-card.active .term-definition {
+            display: block;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Scrollbar personalizado para la zona principal */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--hb-white);
+            border-left: var(--border-thick);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--hb-black);
+            border-left: var(--border-thick);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Panel Lateral -->
+    <div class="sidebar">
+        <h1>Glosario IA.</h1>
+        <p>Términos clave explicados con palabras sencillas.</p>
+        <input type="text" id="searchInput" class="search-box" placeholder="Buscar...">
+    </div>
+
+    <!-- Área Principal de Tarjetas -->
+    <div class="main-content">
+        <div class="grid-dashboard" id="glossaryList">
+
+            <div class="term-card">
+                <span class="tag">Concepto</span>
+                <h2 class="term-title">Agente</h2>
+                <div class="term-definition">
+                    Es como un asistente virtual inteligente. Un programa que puede observar su entorno, tomar decisiones por su cuenta y realizar tareas sin que le tengas que dar clic a cada rato.
+                </div>
+            </div>
+
+            <div class="term-card">
+                <span class="tag">Concepto</span>
+                <h2 class="term-title">Multiagente</h2>
+                <div class="term-definition">
+                    Es un equipo formado por varios agentes de IA que trabajan juntos y se comunican entre sí para lograr un objetivo común.
+                </div>
+            </div>
+
+            <div class="term-card">
+                <span class="tag">Uso</span>
+                <h2 class="term-title">¿Para qué sirve un multiagente?</h2>
+                <div class="term-definition">
+                    Sirve para resolver problemas muy grandes o difíciles. En lugar de que un solo programa intente hacer todo, divides el trabajo: un agente investiga, otro escribe, otro revisa errores. Trabajan en equipo.
+                </div>
+            </div>
+
+            <div class="term-card">
+                <span class="tag">Herramienta</span>
+                <h2 class="term-title">Droid</h2>
+                <div class="term-definition">
+                    Viene de "androide". En tecnología, suele referirse a un robot automatizado o un programa diseñado para hacer tareas mecánicas. También es el nombre corto que se le da al sistema operativo Android.
+                </div>
+            </div>
+
+            <div class="term-card">
+                <span class="tag">Seguridad</span>
+                <h2 class="term-title">Fake bot</h2>
+                <div class="term-definition">
+                    Es un programa falso creado con malas intenciones. Su objetivo es engañar a las personas haciéndose pasar por un humano real o por un servicio oficial, muchas veces para robar información o estafar.
+                </div>
+            </div>
+
+            <div class="term-card">
+                <span class="tag">Herramienta</span>
+                <h2 class="term-title">Repositorio</h2>
+                <div class="term-definition">
+                    Es como una carpeta súper segura en internet. Sirve para guardar todos los archivos y el código de tu proyecto, manteniendo un orden para que no se pierda nada.
+                </div>
+            </div>
+
+            <div class="term-card">
+                <span class="tag">Plataforma</span>
+                <h2 class="term-title">GitHub</h2>
+                <div class="term-definition">
+                    Es una página que funciona como una biblioteca mundial de repositorios. Guarda un historial de cada cambio que le haces a tu código. Así, si te equivocas, puedes volver a una versión anterior fácilmente.
+                </div>
+            </div>
+
+            <div class="term-card">
+                <span class="tag">Comparación</span>
+                <h2 class="term-title">Claude vs Droid</h2>
+                <div class="term-definition">
+                    <strong>Claude</strong> es un modelo de inteligencia artificial muy avanzado que entiende contexto y tiene conversaciones complejas. Un <strong>Droid</strong> suele ser un bot mucho más básico que solo sigue reglas estrictas.
+                </div>
+            </div>
+
+            <div class="term-card">
+                <span class="tag">Tecnología</span>
+                <h2 class="term-title">OPEN Cloud</h2>
+                <div class="term-definition">
+                    Se refiere a servicios en "la nube" (computadoras gigantes conectadas a internet) que utilizan tecnologías abiertas. Te permite usar herramientas y guardar información sin tener que comprar computadoras potentes.
+                </div>
+            </div>
+
+            <div class="term-card">
+                <span class="tag">Herramienta</span>
+                <h2 class="term-title">Sesión en OLLAMA</h2>
+                <div class="term-definition">
+                    Ollama es un programa para tener modelos de IA instalados en tu propia computadora. Una "sesión" es el tiempo que pasas trabajando con el modelo, desde que haces la primera pregunta hasta que lo cierras.
+                </div>
+            </div>
+
+            <div class="term-card">
+                <span class="tag">Concepto</span>
+                <h2 class="term-title">Sistema predictivo</h2>
+                <div class="term-definition">
+                    Son agentes de IA que analizan datos del pasado para intentar adivinar qué va a pasar en el futuro. Te ayudan a adelantarte a los problemas o a saber qué decisiones tomar hoy.
+                </div>
+            </div>
+
+            <div class="term-card">
+                <span class="tag">Uso</span>
+                <h2 class="term-title">Capacitaciones con agente</h2>
+                <div class="term-definition">
+                    Sirve para practicar. Usas a la IA como si fuera un profesor particular, un cliente de prueba o un empleado. Puedes ensayar situaciones de ventas o atención al cliente antes de hacerlo en la vida real.
+                </div>
+            </div>
+
+            <div class="term-card">
+                <span class="tag">Concepto</span>
+                <h2 class="term-title">Skills (Habilidades)</h2>
+                <div class="term-definition">
+                    Son las "habilidades" específicas que le puedes enseñar a tu IA. Por ejemplo, puedes darle el skill de buscar en internet, enviar correos o leer archivos PDF.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll('.term-card');
+        
+        // Efecto tipo Dashboard: al hacer clic se abre el detalle
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Si la carta ya está activa, se cierra
+                if(card.classList.contains('active')) {
+                    card.classList.remove('active');
+                } else {
+                    // Cierra todas y abre solo la seleccionada
+                    cards.forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                }
+            });
+        });
+
+        // Buscador en tiempo real
+        const searchInput = document.getElementById('searchInput');
+        
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            cards.forEach(card => {
+                const title = card.querySelector('.term-title').innerText.toLowerCase();
+                const definition = card.querySelector('.term-definition').innerText.toLowerCase();
+                
+                if (title.includes(searchTerm) || definition.includes(searchTerm)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                    card.classList.remove('active'); // Cerrar si se oculta
+                }
+            });
+        });
+    </script>
+</body>
+</html>
